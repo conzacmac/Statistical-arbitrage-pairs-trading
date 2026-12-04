@@ -60,6 +60,7 @@ The script prints:
 This is a first version. It generates a signal for today and does not test whether the strategy would have made money. Known issues:
 
 - **Look-ahead in the hedge ratio.** β is estimated on the full 2023–2025 sample and then applied to every day in that sample. The rolling z-score only uses past data, but the spread itself already contains future information.
+- **Signal isn't gated on the test.** The script prints a buy or sell signal even when the cointegration p-value is above 0.05, which is exactly when the mean-reversion assumption isn't supported.
 - **No backtest.** There's no P&L, Sharpe ratio, drawdown, trade count or transaction cost estimate, so profitability is untested.
 - **One pair, chosen in advance.** Only a single pair is tested. Screening many pairs would need a correction for multiple testing.
 - **Static relationship.** β is assumed constant over three years. Bank pairs can drift apart after mergers, restructuring or bank-specific news.
